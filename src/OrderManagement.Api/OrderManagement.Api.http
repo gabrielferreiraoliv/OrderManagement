@@ -1,0 +1,38 @@
+@host = http://localhost:8080
+
+### 1. Login (returns a JWT). Copy the accessToken into @token below.
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "dev@martech.com",
+  "password": "Senha@123"
+}
+
+### Paste the token from the login response here:
+@token = PASTE_JWT_HERE
+
+### 2. Create an order
+POST {{host}}/api/orders
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "customerId": "8f9b1c2d-3e4f-5a6b-7c8d-9e0f1a2b3c4d",
+  "items": [
+    { "productName": "Mechanical Keyboard", "quantity": 2, "unitPrice": 100.00 },
+    { "productName": "Wireless Mouse", "quantity": 1, "unitPrice": 49.90 }
+  ]
+}
+
+### 3. List orders (paginated)
+GET {{host}}/api/orders?page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### 4. Get order by id (replace the id)
+GET {{host}}/api/orders/REPLACE_WITH_ORDER_ID
+Authorization: Bearer {{token}}
+
+### 5. Cancel an order (replace the id)
+PATCH {{host}}/api/orders/REPLACE_WITH_ORDER_ID/cancel
+Authorization: Bearer {{token}}

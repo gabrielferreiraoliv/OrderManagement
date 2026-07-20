@@ -1,0 +1,25 @@
+# Build output
+**/bin/
+**/obj/
+**/out/
+**/publish/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Test results
+**/TestResults/
+*.trx
+
+# SQLite database files (created at runtime / by migrations)
+*.db
+*.db-shm
+*.db-wal
+
+# Environment overrides
+appsettings.*.local.json
+*.env

@@ -1,0 +1,38 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ordermanagement-api
+    ports:
+      - "8080:8080"
+    environment:
+      # Development enables Swagger UI at http://localhost:8080/swagger
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__Default=Data Source=/data/orders.db
+    volumes:
+      - order-data:/data
+    restart: unless-stopped
+
+  # Optional: static analysis. Heavy (~2 GB RAM); start only when you want to scan.
+  # Run the scan from the host with dotnet-sonarscanner — see README ("Code quality").
+  #   docker compose up -d sonarqube
+  sonarqube:
+    image: sonarqube:community
+    container_name: ordermanagement-sonarqube
+    ports:
+      - "9000:9000"
+    environment:
+      - SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_extensions:/opt/sonarqube/extensions
+      - sonarqube_logs:/opt/sonarqube/logs
+    profiles:
+      - sonar
+
+volumes:
+  order-data:
+  sonarqube_data:
+  sonarqube_extensions:
+  sonarqube_logs:
